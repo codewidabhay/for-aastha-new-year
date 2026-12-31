@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { Heart, Sparkles } from 'lucide-react';
 import { letterConfig } from '../data/letterConfig';
 import { playSoftNote } from '../lib/audio';
 
@@ -86,8 +86,8 @@ export function LetterChapter({ soundEnabled }: LetterChapterProps) {
           <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#D4B483]/22 pb-5 text-[10px] tracking-[0.24em] text-[#9893AD] uppercase">
             <span>{letterConfig.yearTransition.dateLabel}</span>
             {favoriteIds.length > 0 ? (
-              <span className="inline-flex items-center gap-1.5 text-[#E5CE9E]">
-                <Sparkles className="h-3 w-3 text-[#C7B0F2]" strokeWidth={1.8} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[#F5B8C4]">
+                <Heart className="h-3 w-3 fill-[#F0A8B6] text-[#F0A8B6]" strokeWidth={1.8} aria-hidden="true" />
                 {favoriteIds.length} {favoriteIds.length === 1 ? 'line kept close' : 'lines kept close'}
               </span>
             ) : (
@@ -124,17 +124,18 @@ export function LetterChapter({ soundEnabled }: LetterChapterProps) {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   aria-pressed={isFavorite}
-                  title={isFavorite ? 'Tap to remove highlight' : 'Tap to highlight as a favorite line'}
-                  className={`group relative block w-full cursor-pointer rounded-[4px] px-3 py-2.5 -mx-3 text-left transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5CE9E] sm:px-4 sm:-mx-4 ${
+                  className={`group relative block w-full cursor-pointer rounded-[6px] px-3.5 py-3 -mx-3.5 text-left transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A8B4] sm:px-5 sm:-mx-5 ${
                     isFavorite
-                      ? 'bg-[#6D4E9E]/24 shadow-[inset_2px_0_0_0_#E5CE9E]'
-                      : 'hover:bg-[#3A4D8F]/18'
+                      ? 'bg-gradient-to-r from-[#B85272]/34 via-[#8E3F64]/24 to-[#D48A9E]/10 shadow-[inset_3px_0_0_0_#F0A8B6,0_10px_30px_-14px_rgba(232,126,154,0.42)] ring-1 ring-[#F0A8B6]/30'
+                      : 'hover:bg-[#B85272]/13 hover:shadow-[inset_2px_0_0_0_rgba(240,168,182,0.42)]'
                   }`}
                 >
                   <span
-                    className={`block font-serif text-[clamp(1.22rem,2.4vw,1.42rem)] leading-[1.8] font-normal text-[#F2EDE6]/92 ${
-                      index === 0 ? 'editorial-dropcap' : ''
-                    }`}
+                    className={`block font-serif text-[clamp(1.22rem,2.4vw,1.42rem)] leading-[1.8] font-normal transition-colors duration-500 ${
+                      isFavorite
+                        ? 'text-[#FFF2F4]'
+                        : 'text-[#F2EDE6]/92 group-hover:text-[#FBF4F6]'
+                    } ${index === 0 ? 'editorial-dropcap' : ''}`}
                   >
                     {paragraph}
                   </span>
@@ -142,14 +143,21 @@ export function LetterChapter({ soundEnabled }: LetterChapterProps) {
                   {/* Subtle corner favorite indicator */}
                   <span
                     aria-hidden="true"
-                    className={`mt-1.5 inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase transition-opacity duration-300 ${
+                    className={`mt-2 inline-flex items-center gap-1.5 text-[10px] tracking-[0.22em] uppercase transition-all duration-300 ${
                       isFavorite
-                        ? 'text-[#C7B0F2] opacity-100'
-                        : 'text-[#9893AD] opacity-0 group-hover:opacity-75'
+                        ? 'text-[#F5B8C4] opacity-100'
+                        : 'text-[#D4A3B0] opacity-0 group-hover:opacity-80'
                     }`}
                   >
-                    <Sparkles className="h-2.5 w-2.5" strokeWidth={1.8} />
-                    {isFavorite ? 'Saved as a favorite' : 'Keep this line'}
+                    <Heart
+                      className={`h-2.5 w-2.5 transition-transform duration-300 ${
+                        isFavorite
+                          ? 'scale-110 fill-[#F0A8B6] text-[#F0A8B6]'
+                          : 'text-[#D4A3B0]'
+                      }`}
+                      strokeWidth={1.8}
+                    />
+                    {isFavorite ? 'Kept close in rose gold' : 'Keep this line'}
                   </span>
                 </motion.button>
               );
