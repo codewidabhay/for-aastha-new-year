@@ -30,7 +30,7 @@ export interface LetterConfig {
   recipientFirstName: string;
   senderName: string;
   audio: {
-    /** Place your own audio file at public/audio/apocalypse.mp3 */
+    /** Place your own audio file at public/audio/apocalypse.m4a */
     src: string;
     title: string;
     artist: string;
@@ -115,11 +115,11 @@ export const letterConfig: LetterConfig = {
   senderName: 'Abhay Pratap Singh',
 
   audio: {
-    src: '/audio/apocalypse.mp3',
+    src: '/audio/apocalypse.m4a',
     title: 'Apocalypse',
     artist: 'Cigarettes After Sex',
     volume: 0.48,
-    startOffsetSeconds: 17,
+    startOffsetSeconds: 31,
   },
 
   yearTransition: {

@@ -20,10 +20,10 @@ To swap or add photos, drop your image files into `public/photos/` and update th
 Your audio file is wired from:
 
 ```text
-public/audio/apocalypse.mp3
+public/audio/apocalypse.m4a
 ```
 
-When Aastha clicks **"Open for Aastha"**, the site automatically fades in and loops `apocalypse.mp3` starting directly at **17 seconds**, and the corner sound button pauses/resumes it.
+When Aastha clicks **"Open for Aastha"**, the site automatically fades in and loops `apocalypse.m4a`, and the corner sound button pauses/resumes it.
 
 ## Local Development
 

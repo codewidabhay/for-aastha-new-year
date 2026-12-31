@@ -1,7 +1,7 @@
 /**
- * Audio controller supporting `/audio/apocalypse.mp3`:
- * - Always starts at `letterConfig.audio.startOffsetSeconds` (17s) to skip intro tone
- * - Loops back to 17s on `ended`
+ * Audio controller supporting `/audio/apocalypse.m4a`:
+ * - Always starts at `letterConfig.audio.startOffsetSeconds` (31s) to skip intro tone
+ * - Loops back to 31s on `ended`
  * - Strictly silent on the opening envelope screen until "Open for Aastha" is clicked
  * - Gentle fade-in/out with soft Web Audio chime fallback if file fails to load
  */
