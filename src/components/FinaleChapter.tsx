@@ -24,7 +24,7 @@ interface SparkParticle {
   shape: 'diamond' | 'ribbon' | 'circle';
 }
 
-const SPARK_COLORS = ['#C9A96E', '#E0CB9F', '#D48C86', '#E8C5C0', '#FAF0E2', '#B06761'];
+const SPARK_COLORS = ['#E5CE9E', '#F4E6CC', '#D4B483', '#C7B0F2', '#A68CE0', '#F2EDE6'];
 
 export function FinaleChapter({ soundEnabled, onReplay }: FinaleChapterProps) {
   const [wishMade, setWishMade] = useState(false);
@@ -53,7 +53,7 @@ export function FinaleChapter({ soundEnabled, onReplay }: FinaleChapterProps) {
       for (const p of particlesRef.current) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.048; // gentle air gravity
+        p.vy += 0.048;
         p.vx *= 0.986;
         p.rotation += p.vRot;
         p.alpha -= p.decay;
@@ -157,12 +157,12 @@ export function FinaleChapter({ soundEnabled, onReplay }: FinaleChapterProps) {
       className="relative flex flex-col items-center justify-between overflow-x-clip px-6 pt-16 pb-10 sm:px-10 sm:pt-20 sm:pb-12"
       aria-labelledby="finale-heading"
     >
-      {/* Warm golden-rose ambient ember field */}
+      {/* Warm starlight lavender & gold ember field */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <AmbientCanvas active intensity="warm" />
       </div>
 
-      {/* Sparkle / confetti celebration canvas */}
+      {/* Sparkle celebration canvas */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
@@ -175,7 +175,7 @@ export function FinaleChapter({ soundEnabled, onReplay }: FinaleChapterProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-4 text-[11px] font-medium tracking-[0.26em] text-[#826F6A] uppercase"
+          className="mb-4 text-[11px] font-medium tracking-[0.28em] text-[#C7B0F2] uppercase"
         >
           {letterConfig.finale.chapterLabel}
         </motion.p>
@@ -186,7 +186,7 @@ export function FinaleChapter({ soundEnabled, onReplay }: FinaleChapterProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-[clamp(2.4rem,6vw,4.35rem)] leading-[1.08] font-light text-[#231917]"
+          className="font-serif text-[clamp(2.4rem,6vw,4.35rem)] leading-[1.08] font-light text-[#F2EDE6]"
         >
           {letterConfig.finale.heading}
         </motion.h2>
@@ -205,22 +205,22 @@ export function FinaleChapter({ soundEnabled, onReplay }: FinaleChapterProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.85, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[46ch] text-[15px] leading-[1.85] font-light text-[#5A4844]"
+          className="max-w-[46ch] text-[15px] leading-[1.85] font-light text-[#C9C3D6]"
         >
           {letterConfig.finale.subheading}
         </motion.p>
 
-        {/* Make a Wish Together button */}
+        {/* Make a Wish Together CTA — champagne gold with midnight ink */}
         <motion.button
           type="button"
           onClick={handleMakeWish}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="group relative mt-10 inline-flex cursor-pointer items-center gap-3 rounded-[6px] border border-[#C9A96E] bg-[#231917] px-9 py-4 text-[12px] font-medium tracking-[0.2em] text-[#FAF6F1] uppercase shadow-[0_20px_48px_-18px_rgba(35,25,23,0.42)] transition-colors hover:bg-[#322421] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A96E]"
+          className="group relative mt-10 inline-flex cursor-pointer items-center gap-3 rounded-[6px] border border-[#F4E6CC]/70 bg-[#E5CE9E] px-9 py-4 text-[12px] font-semibold tracking-[0.22em] text-[#0F1426] uppercase shadow-[0_20px_50px_-18px_rgba(229,206,158,0.44)] transition-colors hover:bg-[#EFE0BC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C7B0F2]"
         >
           <Sparkles
-            className="h-4 w-4 text-[#E0CB9F] transition-transform duration-500 group-hover:rotate-12"
-            strokeWidth={1.6}
+            className="h-4 w-4 text-[#6D4E9E] transition-transform duration-500 group-hover:rotate-12"
+            strokeWidth={1.7}
             aria-hidden="true"
           />
           <span>
@@ -237,44 +237,46 @@ export function FinaleChapter({ soundEnabled, onReplay }: FinaleChapterProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="paper-surface mt-8 max-w-md rounded-[4px] border border-[#C9A96E]/45 px-6 py-5 text-center"
+              className="paper-surface relative mt-8 max-w-md rounded-[6px] border border-[#D4B483]/42 px-6 py-5 text-center"
               role="status"
               aria-live="polite"
             >
-              <p className="text-[10px] font-medium tracking-[0.24em] text-[#B06761] uppercase">
+              <span aria-hidden="true" className="absolute top-2 left-2 h-2.5 w-2.5 border-t border-l border-[#D4B483]/50" />
+              <span aria-hidden="true" className="absolute right-2 bottom-2 h-2.5 w-2.5 border-r border-b border-[#D4B483]/50" />
+              <p className="text-[10px] font-medium tracking-[0.26em] text-[#C7B0F2] uppercase">
                 {letterConfig.finale.wishGrantedTitle}
                 {wishCount > 1 ? ` · ×${wishCount}` : ''}
               </p>
-              <p className="mt-2 font-serif text-[1.22rem] leading-relaxed italic text-[#231917]">
+              <p className="mt-2 font-serif text-[1.24rem] leading-relaxed italic text-[#F2EDE6]">
                 {letterConfig.finale.wishGrantedMessage}
               </p>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Final Sign-off & Replay Opening */}
-        <div className="mt-16 flex flex-col items-center gap-4">
-          <p className="rounded-[6px] border border-[#C9A96E]/40 bg-[#FCF9F4]/80 px-5 py-2 text-[12.5px] tracking-[0.04em] italic text-[#8C4641] backdrop-blur-sm">
+        {/* Final Sign-off, listening reminder (shown once), & Replay Opening */}
+        <div className="mt-14 flex flex-col items-center gap-4">
+          <p className="rounded-[6px] border border-[#D4B483]/35 bg-[#171E36]/75 px-5 py-2 text-[12.5px] tracking-[0.04em] italic text-[#C7B0F2] backdrop-blur-sm">
             Please keep this screen open until the song finishes.
           </p>
 
-          <p className="mt-1 font-serif text-[1.45rem] italic text-[#5A4844]">
+          <p className="mt-1 font-serif text-[1.48rem] italic text-[#C9C3D6]">
             {letterConfig.finale.signOffLine}
           </p>
 
           <button
             type="button"
             onClick={onReplay}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] border border-[#C9A96E]/55 bg-[#FAF6F1]/85 px-5 py-2.5 text-[11px] font-medium tracking-[0.18em] text-[#5A4844] uppercase backdrop-blur-sm transition-all hover:border-[#B06761] hover:text-[#231917] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96E]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] border border-[#D4B483]/40 bg-[#171E36]/82 px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] text-[#F2EDE6] uppercase backdrop-blur-sm transition-all hover:border-[#C7B0F2] hover:bg-[#1E2747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5CE9E]"
           >
-            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+            <RotateCcw className="h-3.5 w-3.5 text-[#E5CE9E]" strokeWidth={1.6} aria-hidden="true" />
             <span>{letterConfig.finale.replayLabel}</span>
           </button>
         </div>
       </div>
 
       {/* Footer colophon */}
-      <footer className="relative z-10 mt-14 flex w-full max-w-5xl flex-col items-center justify-between gap-2 border-t border-[#C9A96E]/25 pt-6 text-[10px] tracking-[0.2em] text-[#826F6A] uppercase sm:flex-row">
+      <footer className="relative z-10 mt-14 flex w-full max-w-5xl flex-col items-center justify-between gap-2 border-t border-[#D4B483]/22 pt-6 text-[10px] tracking-[0.22em] text-[#9893AD] uppercase sm:flex-row">
         <span>{letterConfig.finale.footerMeta}</span>
         <span>For {letterConfig.recipientFullName}</span>
       </footer>

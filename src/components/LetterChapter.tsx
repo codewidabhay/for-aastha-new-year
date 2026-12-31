@@ -58,40 +58,40 @@ export function LetterChapter({ soundEnabled }: LetterChapterProps) {
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="mb-10 text-center sm:mb-12"
         >
-          <p className="mb-4 text-[11px] font-medium tracking-[0.26em] text-[#826F6A] uppercase">
+          <p className="mb-4 text-[11px] font-medium tracking-[0.28em] text-[#C7B0F2] uppercase">
             {letterConfig.letter.chapterLabel}
           </p>
           <h2
             id="letter-heading"
-            className="font-serif text-[clamp(2.25rem,5.5vw,3.75rem)] leading-[1.1] font-light text-[#231917]"
+            className="font-serif text-[clamp(2.25rem,5.5vw,3.75rem)] leading-[1.1] font-light text-[#F2EDE6]"
           >
             {letterConfig.letter.heading}
           </h2>
           <div className="gold-hairline mx-auto my-6 h-px w-24" aria-hidden="true" />
-          <p className="mx-auto flex max-w-[44ch] items-center justify-center gap-2 text-[13px] text-[#826F6A]">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C9A96E]" strokeWidth={1.6} aria-hidden="true" />
+          <p className="mx-auto flex max-w-[44ch] items-center justify-center gap-2 text-[13px] text-[#9893AD]">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D4B483]" strokeWidth={1.6} aria-hidden="true" />
             <span>{letterConfig.letter.subHeading}</span>
           </p>
         </motion.div>
 
-        {/* Cotton-Paper Letter Card */}
-        <div className="paper-surface relative mx-auto max-w-[72ch] rounded-[4px] border border-[#C9A96E]/32 px-6 py-12 sm:px-12 sm:py-16 md:px-16 md:py-20">
-          {/* Archival corner hairline ticks */}
-          <span aria-hidden="true" className="absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#C9A96E]/55" />
-          <span aria-hidden="true" className="absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#C9A96E]/55" />
-          <span aria-hidden="true" className="absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#C9A96E]/55" />
-          <span aria-hidden="true" className="absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-[#C9A96E]/55" />
+        {/* Velvet Midnight Letter Card */}
+        <div className="paper-surface relative mx-auto max-w-[72ch] rounded-[6px] border border-[#D4B483]/35 px-6 py-12 sm:px-12 sm:py-16 md:px-16 md:py-20">
+          {/* Antique-gold corner hairline ticks */}
+          <span aria-hidden="true" className="absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#D4B483]/58" />
+          <span aria-hidden="true" className="absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#D4B483]/58" />
+          <span aria-hidden="true" className="absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#D4B483]/58" />
+          <span aria-hidden="true" className="absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-[#D4B483]/58" />
 
           {/* Letter metadata bar */}
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#C9A96E]/25 pb-5 text-[10px] tracking-[0.22em] text-[#826F6A] uppercase">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#D4B483]/22 pb-5 text-[10px] tracking-[0.24em] text-[#9893AD] uppercase">
             <span>{letterConfig.yearTransition.dateLabel}</span>
             {favoriteIds.length > 0 ? (
-              <span className="inline-flex items-center gap-1.5 text-[#B06761]">
-                <Sparkles className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[#E5CE9E]">
+                <Sparkles className="h-3 w-3 text-[#C7B0F2]" strokeWidth={1.8} aria-hidden="true" />
                 {favoriteIds.length} {favoriteIds.length === 1 ? 'line kept close' : 'lines kept close'}
               </span>
             ) : (
-              <span>Personal Edition</span>
+              <span>Midnight Edition</span>
             )}
           </div>
 
@@ -101,7 +101,7 @@ export function LetterChapter({ soundEnabled }: LetterChapterProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-8 font-serif text-[clamp(1.65rem,3.6vw,2.2rem)] font-normal italic text-[#231917]"
+            className="mb-8 font-serif text-[clamp(1.65rem,3.6vw,2.2rem)] font-normal italic text-[#E5CE9E]"
           >
             {letterConfig.letter.salutation}
           </motion.p>
@@ -125,14 +125,14 @@ export function LetterChapter({ soundEnabled }: LetterChapterProps) {
                   }}
                   aria-pressed={isFavorite}
                   title={isFavorite ? 'Tap to remove highlight' : 'Tap to highlight as a favorite line'}
-                  className={`group relative block w-full cursor-pointer rounded-[4px] px-3 py-2.5 -mx-3 text-left transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96E] sm:px-4 sm:-mx-4 ${
+                  className={`group relative block w-full cursor-pointer rounded-[4px] px-3 py-2.5 -mx-3 text-left transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5CE9E] sm:px-4 sm:-mx-4 ${
                     isFavorite
-                      ? 'bg-[#E8C5C0]/30 shadow-[inset_2px_0_0_0_#C9A96E]'
-                      : 'hover:bg-[#E8C5C0]/14'
+                      ? 'bg-[#6D4E9E]/24 shadow-[inset_2px_0_0_0_#E5CE9E]'
+                      : 'hover:bg-[#3A4D8F]/18'
                   }`}
                 >
                   <span
-                    className={`block font-serif text-[clamp(1.22rem,2.4vw,1.42rem)] leading-[1.78] font-normal text-[#231917]/92 ${
+                    className={`block font-serif text-[clamp(1.22rem,2.4vw,1.42rem)] leading-[1.8] font-normal text-[#F2EDE6]/92 ${
                       index === 0 ? 'editorial-dropcap' : ''
                     }`}
                   >
@@ -142,10 +142,10 @@ export function LetterChapter({ soundEnabled }: LetterChapterProps) {
                   {/* Subtle corner favorite indicator */}
                   <span
                     aria-hidden="true"
-                    className={`mt-1.5 inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase transition-opacity duration-300 ${
+                    className={`mt-1.5 inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase transition-opacity duration-300 ${
                       isFavorite
-                        ? 'text-[#B06761] opacity-100'
-                        : 'text-[#826F6A] opacity-0 group-hover:opacity-65'
+                        ? 'text-[#C7B0F2] opacity-100'
+                        : 'text-[#9893AD] opacity-0 group-hover:opacity-75'
                     }`}
                   >
                     <Sparkles className="h-2.5 w-2.5" strokeWidth={1.8} />
@@ -162,16 +162,16 @@ export function LetterChapter({ soundEnabled }: LetterChapterProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-14 border-t border-[#C9A96E]/25 pt-9"
+            className="mt-14 border-t border-[#D4B483]/22 pt-9"
           >
-            <p className="font-serif text-[1.25rem] italic text-[#5A4844]">
+            <p className="font-serif text-[1.25rem] italic text-[#C9C3D6]">
               {letterConfig.letter.closing}
             </p>
-            <p className="mt-2 font-serif text-[clamp(1.85rem,4vw,2.5rem)] font-light text-[#231917]">
+            <p className="calligraphy-title mt-1 text-[clamp(2.4rem,5.5vw,3.35rem)] leading-[1.2] font-normal">
               {letterConfig.letter.signature}
             </p>
 
-            <p className="mt-8 rounded-[3px] border-l border-[#C9A96E]/60 pl-4 font-sans text-[13px] leading-relaxed italic text-[#826F6A]">
+            <p className="mt-8 rounded-[3px] border-l border-[#C7B0F2]/55 pl-4 font-sans text-[13px] leading-relaxed italic text-[#9893AD]">
               {letterConfig.letter.postscript}
             </p>
           </motion.div>

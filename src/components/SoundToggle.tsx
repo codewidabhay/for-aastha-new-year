@@ -24,16 +24,16 @@ export function SoundToggle({ visible, enabled, onToggle }: SoundToggleProps) {
           : `Play ${letterConfig.audio.title}`
       }
       aria-pressed={enabled}
-      className="fixed right-4 bottom-4 z-40 inline-flex cursor-pointer items-center gap-2 rounded-[6px] border border-[#C9A96E]/55 bg-[#FAF6F1]/95 px-3.5 py-2 text-[10px] font-medium tracking-[0.18em] text-[#231917] uppercase shadow-[0_8px_24px_-10px_rgba(35,25,23,0.22)] backdrop-blur-md transition-all hover:border-[#D48C86] hover:bg-[#FAF6F1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A96E] lg:top-6 lg:right-6 lg:bottom-auto"
+      className="fixed right-4 bottom-4 z-40 inline-flex cursor-pointer items-center gap-2 rounded-[6px] border border-[#D4B483]/40 bg-[#171E36]/88 px-3.5 py-2 text-[10px] font-medium tracking-[0.2em] text-[#F2EDE6] uppercase shadow-[0_10px_28px_-10px_rgba(3,5,14,0.65)] backdrop-blur-md transition-all hover:border-[#C7B0F2]/65 hover:bg-[#1E2747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5CE9E] lg:top-6 lg:right-6 lg:bottom-auto"
     >
       {enabled ? (
         <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
-          <span className="wave-bar h-3 w-[2px] rounded-full bg-[#B06761]" style={{ animationDelay: '0ms' }} />
-          <span className="wave-bar h-3 w-[2px] rounded-full bg-[#C9A96E]" style={{ animationDelay: '180ms' }} />
-          <span className="wave-bar h-3 w-[2px] rounded-full bg-[#D48C86]" style={{ animationDelay: '340ms' }} />
+          <span className="wave-bar h-3 w-[2px] rounded-full bg-[#C7B0F2]" style={{ animationDelay: '0ms' }} />
+          <span className="wave-bar h-3 w-[2px] rounded-full bg-[#E5CE9E]" style={{ animationDelay: '180ms' }} />
+          <span className="wave-bar h-3 w-[2px] rounded-full bg-[#A68CE0]" style={{ animationDelay: '340ms' }} />
         </span>
       ) : (
-        <VolumeX className="h-3.5 w-3.5 text-[#826F6A]" strokeWidth={1.6} aria-hidden="true" />
+        <VolumeX className="h-3.5 w-3.5 text-[#C9C3D6]" strokeWidth={1.6} aria-hidden="true" />
       )}
       <span className="hidden sm:inline">
         {enabled ? letterConfig.audio.title : 'Sound off'}
